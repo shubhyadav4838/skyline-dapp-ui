@@ -1,0 +1,279 @@
+/* ==========================================================================
+   SKYLINE — Premium Monochromatic Widget Architecture (/prototype-v5)
+   Pure CSS custom properties switched live via data-mono-theme attribute.
+   Single restrained accent: Signal Emerald (#10B981 / #34D399).
+   ========================================================================== */
+
+.mono-root {
+  font-family: "Plus Jakarta Sans", "Space Grotesk", system-ui, -apple-system, sans-serif;
+  background-color: var(--m-canvas);
+  background-image: var(--m-canvas-glow);
+  color: var(--m-text-primary);
+  transition: background-color 220ms ease, color 200ms ease;
+}
+
+/* 1. MATTE BLACK (Default) — Velvet charcoal/obsidian, zero glare */
+.mono-root[data-mono-theme="matte-black"] {
+  --m-canvas: #0a0a0b;
+  --m-canvas-glow: none;
+  --m-sidebar: #0e0e10;
+  --m-topbar: rgba(14, 14, 16, 0.9);
+  --m-surface: #141416;
+  --m-surface-hero: #18181b;
+  --m-subtile: #1c1c20;
+  --m-surface-hover: #222226;
+  --m-border: rgba(255, 255, 255, 0.085);
+  --m-border-strong: rgba(255, 255, 255, 0.16);
+  --m-rim: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --m-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.65);
+  --m-shadow-hover: 0 16px 32px -12px rgba(0, 0, 0, 0.8);
+  --m-sheen-opacity: 0;
+  --m-text-primary: #fafafa;
+  --m-text-secondary: #d4d4d8;
+  --m-text-muted: #a1a1aa;
+  --m-title: #d4d4d8;
+  --m-track: #27272a;
+  --m-bar-start: #71717a;
+  --m-bar-end: #f4f4f5;
+  --m-spark: #e4e4e7;
+  --m-ring-start: #52525b;
+  --m-ring-end: #fafafa;
+  --m-active-bg: #232327;
+  --m-accent: #10b981;
+  --m-accent-bright: #34d399;
+  --m-accent-soft: rgba(16, 185, 129, 0.12);
+  --m-accent-border: rgba(52, 211, 153, 0.35);
+}
+
+/* 2. GLOSSY BLACK — Jet-black obsidian, specular rims & reflective sheen */
+.mono-root[data-mono-theme="glossy-black"] {
+  --m-canvas: #020203;
+  --m-canvas-glow: radial-gradient(ellipse 70% 38% at 50% 0%, rgba(255, 255, 255, 0.055) 0%, transparent 72%);
+  --m-sidebar: #050507;
+  --m-topbar: rgba(5, 5, 7, 0.88);
+  --m-surface: linear-gradient(180deg, #131317 0%, #050507 100%);
+  --m-surface-hero: linear-gradient(145deg, #1b1b22 0%, #060608 58%, #010102 100%);
+  --m-subtile: linear-gradient(180deg, #121216 0%, #070709 100%);
+  --m-surface-hover: #1c1c22;
+  --m-border: rgba(255, 255, 255, 0.14);
+  --m-border-strong: rgba(255, 255, 255, 0.32);
+  --m-rim: inset 0 1px 0 rgba(255, 255, 255, 0.46), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  --m-shadow: 0 22px 46px -12px rgba(0, 0, 0, 0.96), 0 4px 12px rgba(0, 0, 0, 0.85);
+  --m-shadow-hover: 0 28px 54px -12px rgba(0, 0, 0, 0.98), 0 0 0 1px rgba(255, 255, 255, 0.18);
+  --m-sheen-opacity: 1;
+  --m-text-primary: #ffffff;
+  --m-text-secondary: #e4e4e7;
+  --m-text-muted: #a1a1aa;
+  --m-title: #f4f4f5;
+  --m-track: #18181b;
+  --m-bar-start: #71717a;
+  --m-bar-end: #ffffff;
+  --m-spark: #ffffff;
+  --m-ring-start: #71717a;
+  --m-ring-end: #ffffff;
+  --m-active-bg: linear-gradient(180deg, #27272c 0%, #111115 100%);
+  --m-accent: #10b981;
+  --m-accent-bright: #34d399;
+  --m-accent-soft: rgba(16, 185, 129, 0.14);
+  --m-accent-border: rgba(52, 211, 153, 0.4);
+}
+
+/* 3. DEEP ROYAL BLUE — Layered navy-to-cobalt monochrome + ice-blue rims */
+.mono-root[data-mono-theme="royal-blue"] {
+  --m-canvas: #040b1d;
+  --m-canvas-glow: radial-gradient(ellipse 72% 42% at 50% 0%, rgba(37, 99, 235, 0.2) 0%, transparent 74%);
+  --m-sidebar: #06112c;
+  --m-topbar: rgba(6, 17, 44, 0.9);
+  --m-surface: linear-gradient(180deg, #0d2254 0%, #08163a 100%);
+  --m-surface-hero: linear-gradient(145deg, #163786 0%, #0a1f52 60%, #061436 100%);
+  --m-subtile: linear-gradient(180deg, #0a1c48 0%, #071434 100%);
+  --m-surface-hover: #122e70;
+  --m-border: rgba(147, 197, 253, 0.2);
+  --m-border-strong: rgba(191, 219, 254, 0.42);
+  --m-rim: inset 0 1px 0 rgba(191, 219, 254, 0.28);
+  --m-shadow: 0 16px 36px -12px rgba(2, 6, 23, 0.88), 0 18px 40px -16px rgba(37, 99, 235, 0.28);
+  --m-shadow-hover: 0 22px 44px -12px rgba(2, 6, 23, 0.94), 0 20px 44px -16px rgba(59, 130, 246, 0.36);
+  --m-sheen-opacity: 0.42;
+  --m-text-primary: #f0f7ff;
+  --m-text-secondary: #cbe2ff;
+  --m-text-muted: #93b8e8;
+  --m-title: #bfdbfe;
+  --m-track: #0b1c42;
+  --m-bar-start: #2563eb;
+  --m-bar-end: #bfdbfe;
+  --m-spark: #bfdbfe;
+  --m-ring-start: #2563eb;
+  --m-ring-end: #dbeafe;
+  --m-active-bg: #163786;
+  --m-accent: #10b981;
+  --m-accent-bright: #34d399;
+  --m-accent-soft: rgba(16, 185, 129, 0.14);
+  --m-accent-border: rgba(52, 211, 153, 0.4);
+}
+
+/* 4. MIDNIGHT SLATE BLUE — Cool architectural steel-blue tonal depth */
+.mono-root[data-mono-theme="slate-blue"] {
+  --m-canvas: #0c131c;
+  --m-canvas-glow: radial-gradient(ellipse 72% 40% at 50% 0%, rgba(100, 116, 139, 0.16) 0%, transparent 72%);
+  --m-sidebar: #101926;
+  --m-topbar: rgba(16, 25, 38, 0.9);
+  --m-surface: linear-gradient(180deg, #1b2838 0%, #141f2c 100%);
+  --m-surface-hero: linear-gradient(145deg, #243549 0%, #172332 62%, #111b27 100%);
+  --m-subtile: linear-gradient(180deg, #172230 0%, #111924 100%);
+  --m-surface-hover: #223246;
+  --m-border: rgba(203, 213, 225, 0.15);
+  --m-border-strong: rgba(226, 232, 240, 0.3);
+  --m-rim: inset 0 1px 0 rgba(226, 232, 240, 0.16);
+  --m-shadow: 0 14px 30px -12px rgba(4, 9, 16, 0.78);
+  --m-shadow-hover: 0 20px 38px -12px rgba(4, 9, 16, 0.9);
+  --m-sheen-opacity: 0.22;
+  --m-text-primary: #f8fafc;
+  --m-text-secondary: #cbd5e1;
+  --m-text-muted: #94a3b8;
+  --m-title: #cbd5e1;
+  --m-track: #0f1722;
+  --m-bar-start: #64748b;
+  --m-bar-end: #e2e8f0;
+  --m-spark: #e2e8f0;
+  --m-ring-start: #64748b;
+  --m-ring-end: #f1f5f9;
+  --m-active-bg: #26384d;
+  --m-accent: #10b981;
+  --m-accent-bright: #34d399;
+  --m-accent-soft: rgba(16, 185, 129, 0.14);
+  --m-accent-border: rgba(52, 211, 153, 0.38);
+}
+
+/* Core surfaces & tonal widgets */
+.mono-sidebar {
+  background: var(--m-sidebar);
+  border-right: 1px solid var(--m-border);
+  transition: background 220ms ease, border-color 200ms ease;
+}
+
+.mono-topbar {
+  background: var(--m-topbar);
+  border-bottom: 1px solid var(--m-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background 220ms ease, border-color 200ms ease;
+}
+
+.mono-widget {
+  position: relative;
+  background: var(--m-surface);
+  border: 1px solid var(--m-border);
+  box-shadow: var(--m-rim), var(--m-shadow);
+  transition:
+    transform 180ms ease,
+    background 220ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.mono-widget-hero {
+  position: relative;
+  background: var(--m-surface-hero);
+  border: 1px solid var(--m-border-strong);
+  box-shadow: var(--m-rim), var(--m-shadow-hover);
+  transition:
+    transform 180ms ease,
+    background 220ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.mono-widget-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--m-border-strong);
+  box-shadow: var(--m-rim), var(--m-shadow-hover);
+}
+
+.mono-gloss-sheen {
+  opacity: var(--m-sheen-opacity);
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.03) 34%,
+    transparent 56%
+  );
+  transition: opacity 220ms ease;
+}
+
+.mono-subtile {
+  background: var(--m-subtile);
+  border: 1px solid var(--m-border);
+  box-shadow: var(--m-rim);
+  transition: background 220ms ease, border-color 200ms ease;
+}
+
+.mono-title {
+  color: var(--m-title);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.mono-icon-badge {
+  background: var(--m-subtile);
+  border: 1px solid var(--m-border-strong);
+  color: var(--m-text-primary);
+  box-shadow: var(--m-rim);
+}
+
+/* Single Restrained Accent Focal Button ("Claim Yield") */
+.btn-mono-accent {
+  background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+  color: #041b12;
+  border: 1px solid rgba(110, 231, 183, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 24px -8px rgba(16, 185, 129, 0.45);
+  transition: transform 140ms ease, filter 160ms ease, box-shadow 180ms ease;
+}
+
+.btn-mono-accent:hover {
+  filter: brightness(1.06);
+}
+
+.btn-mono-accent:active {
+  transform: translateY(1px);
+}
+
+/* Monochromatic Tonal Secondary Button */
+.btn-mono-secondary {
+  background: var(--m-subtile);
+  color: var(--m-text-primary);
+  border: 1px solid var(--m-border-strong);
+  box-shadow: var(--m-rim);
+  transition: transform 140ms ease, background 160ms ease, border-color 180ms ease;
+}
+
+.btn-mono-secondary:hover {
+  background: var(--m-surface-hover);
+}
+
+.btn-mono-secondary:active {
+  transform: translateY(1px);
+}
+
+.mono-root button:focus-visible,
+.mono-root a:focus-visible,
+.mono-root input:focus-visible {
+  outline: 2px solid var(--m-accent-bright);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mono-root,
+  .mono-widget,
+  .mono-widget-hero,
+  .mono-subtile,
+  .mono-sidebar,
+  .mono-topbar {
+    transition: none !important;
+  }
+}
