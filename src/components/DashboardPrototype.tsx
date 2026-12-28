@@ -51,11 +51,19 @@ import {
   VaultMedallion,
   type ModalActionType,
 } from './VaultPrimitives';
+import { DashboardOfferStrip } from '../features/offers/components/DashboardOfferStrip';
+import type { OffersTabKey } from '../features/offers/types';
 
-type NavKey = 'Dashboard' | 'Team' | 'Income' | 'Activations' | 'Payouts' | 'Profile';
+type NavKey = 'Dashboard' | 'Offers' | 'Team' | 'Income' | 'Activations' | 'Payouts' | 'Profile';
 
-const NAV_ITEMS: Array<{ key: NavKey; icon: typeof LayoutGrid }> = [
+const NAV_ITEMS: Array<{
+  key: NavKey;
+  label?: string;
+  icon: typeof LayoutGrid;
+  badgeDot?: boolean;
+}> = [
   { key: 'Dashboard', icon: LayoutGrid },
+  { key: 'Offers', label: 'Reels & Offers', icon: Flame, badgeDot: true },
   { key: 'Team', icon: Users },
   { key: 'Income', icon: Coins },
   { key: 'Activations', icon: Layers },
@@ -94,9 +102,13 @@ function createV1ActiveSnapshot(): DashboardSnapshot {
 
 interface DashboardPrototypeProps {
   onNavigate?: (key: NavKey) => void;
+  onOpenOffers?: (initialTab?: OffersTabKey) => void;
 }
 
-export default function DashboardPrototype({ onNavigate }: DashboardPrototypeProps) {
+export default function DashboardPrototype({
+  onNavigate,
+  onOpenOffers,
+}: DashboardPrototypeProps) {
   const [snapshot, setSnapshot] = useState<DashboardSnapshot>(() => createV1ActiveSnapshot());
   const [activeNav, setActiveNav] = useState<NavKey>('Dashboard');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -350,7 +362,8 @@ export default function DashboardPrototype({ onNavigate }: DashboardPrototypePro
     setActiveNav(key);
     setMobileMenuOpen(false);
     if (
-      (key === 'Team' ||
+      (key === 'Offers' ||
+        key === 'Team' ||
         key === 'Income' ||
         key === 'Activations' ||
         key === 'Payouts' ||
@@ -392,7 +405,7 @@ export default function DashboardPrototype({ onNavigate }: DashboardPrototypePro
       <div className="mt-7">
         <p className="vault-gold-title mb-2.5 px-2.5 text-[10px]">MEMBER SERVICES</p>
         <nav className="space-y-1" aria-label="Member services">
-          {NAV_ITEMS.map(({ key, icon: Icon }) => {
+          {NAV_ITEMS.map(({ key, label, icon: Icon, badgeDot }) => {
             const isActive = activeNav === key;
             return (
               <button
@@ -402,18 +415,22 @@ export default function DashboardPrototype({ onNavigate }: DashboardPrototypePro
                 className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
                   isActive
                     ? 'border border-[#F5B942]/38 bg-gradient-to-r from-[#F5B942]/18 via-[#0E1E3B]/90 to-[#091326]/90 text-white shadow-[inset_0_1px_0_rgba(255,240,195,0.22),0_8px_20px_-8px_rgba(245,185,66,0.28)]'
-                    : 'border border-transparent text-slate-400 hover:border-slate-700/60 hover:bg-white/[0.03] hover:text-slate-100'
+                    : badgeDot
+                      ? 'border border-[#F5B942]/24 bg-[#F5B942]/[0.05] text-slate-200 hover:border-[#F5B942]/50 hover:bg-[#F5B942]/[0.1] hover:text-white'
+                      : 'border border-transparent text-slate-400 hover:border-slate-700/60 hover:bg-white/[0.03] hover:text-slate-100'
                 }`}
               >
                 <Icon
                   className={`h-4 w-4 shrink-0 ${
-                    isActive ? 'text-[#F5B942]' : 'text-slate-500'
+                    isActive || badgeDot ? 'text-[#F5B942]' : 'text-slate-500'
                   }`}
                 />
-                <span>{key}</span>
-                {isActive && (
+                <span>{label ?? key}</span>
+                {isActive ? (
                   <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#F5B942] shadow-[0_0_8px_#F5B942]" />
-                )}
+                ) : badgeDot ? (
+                  <span className="dot-pulse-gold ml-auto h-1.5 w-1.5 rounded-full bg-[#F5B942]" />
+                ) : null}
               </button>
             );
           })}
@@ -486,16 +503,18 @@ export default function DashboardPrototype({ onNavigate }: DashboardPrototypePro
               animate={{ x: 0 }}
               exit={{ x: -272 }}
               transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-              className="vault-sidebar-surface relative z-10 h-full w-64"
+              className="vault-sidebar-surface relative z-10 h-full w-64 overflow-y-auto"
             >
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Close navigation menu"
-                className="btn-vault-darkglass absolute top-4 right-3 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="absolute top-4 right-3 z-20">
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="btn-vault-darkglass flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
               {sidebarContent}
             </motion.aside>
           </div>
@@ -748,6 +767,17 @@ export default function DashboardPrototype({ onNavigate }: DashboardPrototypePro
               </div>
             </TiltCard>
           </section>
+
+          {/* Compact VIP Offer Spotlight Teaser (Sleekly Positioned Below TOTAL BALANCE) */}
+          <DashboardOfferStrip
+            onOpenOffers={(tab) => {
+              if (onOpenOffers) {
+                onOpenOffers(tab);
+              } else {
+                handleNavClick('Offers');
+              }
+            }}
+          />
 
           {/* 2. Middle 2-Column Bento Grid — Side-by-side on Mobile & Desktop */}
           <section className="grid grid-cols-2 gap-3 sm:gap-5">

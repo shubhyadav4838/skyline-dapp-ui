@@ -9,9 +9,12 @@ import IncomePage from './features/income/IncomePage';
 import ActivationsPage from './features/activations/ActivationsPage';
 import PayoutsPage from './features/payouts/PayoutsPage';
 import ProfilePage from './features/profile/ProfilePage';
+import OffersHubPage from './features/offers/OffersHubPage';
+import type { OffersTabKey } from './features/offers/types';
 
 type PrototypeRoute =
   | '/'
+  | '/offers'
   | '/prototype-v2'
   | '/prototype-v3'
   | '/prototype-v4'
@@ -23,6 +26,8 @@ type PrototypeRoute =
   | '/dapp/profile';
 
 function resolveRoute(pathname: string): PrototypeRoute {
+  if (pathname.startsWith('/dapp/offers') || pathname.startsWith('/offers'))
+    return '/offers';
   if (pathname.startsWith('/dapp/profile') || pathname === '/profile')
     return '/dapp/profile';
   if (pathname.startsWith('/dapp/payouts') || pathname === '/payouts')
@@ -38,8 +43,14 @@ function resolveRoute(pathname: string): PrototypeRoute {
   return '/';
 }
 
+function resolveOffersTab(search: string): OffersTabKey {
+  const params = new URLSearchParams(search);
+  return params.get('tab') === 'offers' ? 'offers' : 'reels';
+}
+
 const ROUTE_TITLES: Record<PrototypeRoute, string> = {
   '/': 'SKY LINE — Institutional 3D Vault Dashboard',
+  '/offers': 'SKY LINE — Reels & Offers Hub (/offers)',
   '/prototype-v2': 'SKY LINE — Bullion Terminal (/prototype-v2)',
   '/prototype-v3': 'SKY LINE — Swiss Private Bank (/prototype-v3)',
   '/prototype-v4': 'SKY LINE — Smoked Glass (/prototype-v4)',
@@ -55,33 +66,47 @@ export default function App() {
   const [route, setRoute] = useState<PrototypeRoute>(() =>
     resolveRoute(window.location.pathname)
   );
+  const [offersInitialTab, setOffersInitialTab] = useState<OffersTabKey>(() =>
+    resolveOffersTab(window.location.search)
+  );
 
   useEffect(() => {
     const normalized = resolveRoute(window.location.pathname);
     if (window.location.pathname !== normalized) {
-      window.history.replaceState({}, '', normalized);
+      window.history.replaceState({}, '', normalized + window.location.search);
     }
     document.title = ROUTE_TITLES[normalized];
 
     const onPopState = () => {
       const next = resolveRoute(window.location.pathname);
       setRoute(next);
+      setOffersInitialTab(resolveOffersTab(window.location.search));
       document.title = ROUTE_TITLES[next];
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const navigateTo = (next: PrototypeRoute) => {
-    if (window.location.pathname !== next) {
-      window.history.pushState({}, '', next);
+  const navigateTo = (next: PrototypeRoute, search = '') => {
+    const targetUrl = `${next}${search}`;
+    if (`${window.location.pathname}${window.location.search}` !== targetUrl) {
+      window.history.pushState({}, '', targetUrl);
     }
     setRoute(next);
     document.title = ROUTE_TITLES[next];
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
+  const handleOpenOffers = (tab: OffersTabKey = 'reels') => {
+    setOffersInitialTab(tab);
+    navigateTo('/offers', tab === 'offers' ? '?tab=offers' : '');
+  };
+
   const handleNavKey = (key: string) => {
+    if (key === 'Offers') {
+      handleOpenOffers('reels');
+      return;
+    }
     if (key === 'Profile') navigateTo('/dapp/profile');
     if (key === 'Payouts') navigateTo('/dapp/payouts');
     if (key === 'Activations') navigateTo('/dapp/activations');
@@ -90,6 +115,8 @@ export default function App() {
     if (key === 'Dashboard') navigateTo('/');
   };
 
+  if (route === '/offers')
+    return <OffersHubPage onNavigate={handleNavKey} initialTab={offersInitialTab} />;
   if (route === '/dapp/profile') return <ProfilePage onNavigate={handleNavKey} />;
   if (route === '/dapp/payouts') return <PayoutsPage onNavigate={handleNavKey} />;
   if (route === '/dapp/activations') return <ActivationsPage onNavigate={handleNavKey} />;
@@ -99,5 +126,7 @@ export default function App() {
   if (route === '/prototype-v4') return <DashboardPrototypeV4 />;
   if (route === '/prototype-v3') return <DashboardPrototypeV3 />;
   if (route === '/prototype-v2') return <DashboardPrototypeV2 />;
-  return <DashboardPrototype onNavigate={handleNavKey} />;
+  return (
+    <DashboardPrototype onNavigate={handleNavKey} onOpenOffers={handleOpenOffers} />
+  );
 }

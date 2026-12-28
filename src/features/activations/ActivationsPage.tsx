@@ -73,6 +73,7 @@ export default function ActivationsPage({ onNavigate }: ActivationsPageProps) {
     if (key === 'Activations') return;
     if (
       (key === 'Dashboard' ||
+        key === 'Offers' ||
         key === 'Team' ||
         key === 'Income' ||
         key === 'Payouts' ||

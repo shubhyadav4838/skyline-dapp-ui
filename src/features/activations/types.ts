@@ -1,5 +1,6 @@
 export type ActivationNavKey =
   | 'Dashboard'
+  | 'Offers'
   | 'Team'
   | 'Income'
   | 'Activations'

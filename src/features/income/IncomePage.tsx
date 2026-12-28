@@ -124,6 +124,7 @@ export default function IncomePage({ onNavigate }: IncomePageProps) {
     if (key === 'Income') return;
     if (
       (key === 'Dashboard' ||
+        key === 'Offers' ||
         key === 'Team' ||
         key === 'Activations' ||
         key === 'Payouts' ||

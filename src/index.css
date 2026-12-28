@@ -321,6 +321,31 @@
   animation: vault-pulse-cyan 2.2s ease-in-out infinite;
 }
 
+@keyframes vault-pulse-gold {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(245, 185, 66, 0.72), 0 0 10px rgba(245, 185, 66, 0.9);
+  }
+  50% {
+    opacity: 0.78;
+    box-shadow: 0 0 0 5px rgba(245, 185, 66, 0), 0 0 16px rgba(245, 185, 66, 0.95);
+  }
+}
+
+.dot-pulse-gold {
+  animation: vault-pulse-gold 2.2s ease-in-out infinite;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @keyframes vault-marquee {
   0% {
     transform: translateX(0);

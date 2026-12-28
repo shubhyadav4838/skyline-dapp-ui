@@ -64,6 +64,7 @@ export default function TeamPage({ onNavigate }: TeamPageProps) {
     if (key === 'Team') return;
     if (
       (key === 'Dashboard' ||
+        key === 'Offers' ||
         key === 'Income' ||
         key === 'Activations' ||
         key === 'Payouts' ||

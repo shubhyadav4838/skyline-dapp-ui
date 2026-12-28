@@ -1,5 +1,6 @@
 export type PayoutNavKey =
   | 'Dashboard'
+  | 'Offers'
   | 'Team'
   | 'Income'
   | 'Activations'
