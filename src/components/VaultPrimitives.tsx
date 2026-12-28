@@ -806,8 +806,8 @@ export function SegmentedEnergyBar({
 
   return (
     <div className="space-y-1.5">
-      <div className="flex items-center justify-between gap-3 text-xs">
-        <span className="font-medium text-slate-300">{label}</span>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
+        <span className="min-w-0 font-medium text-slate-300">{label}</span>
         <span className={`font-mono-num shrink-0 font-semibold ${ratioTone}`}>
           {currentText} <span className="text-slate-500">/ {targetText}</span>
         </span>

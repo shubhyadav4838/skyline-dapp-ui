@@ -111,6 +111,7 @@ export default function PayoutsPage({ onNavigate }: PayoutsPageProps) {
     if (key === 'Payouts') return;
     if (
       (key === 'Dashboard' ||
+        key === 'Offers' ||
         key === 'Team' ||
         key === 'Income' ||
         key === 'Activations' ||

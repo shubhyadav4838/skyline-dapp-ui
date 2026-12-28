@@ -1,5 +1,6 @@
 export type TeamNavKey =
   | 'Dashboard'
+  | 'Offers'
   | 'Team'
   | 'Income'
   | 'Activations'

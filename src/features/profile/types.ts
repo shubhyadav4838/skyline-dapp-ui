@@ -1,5 +1,6 @@
 export type ProfileNavKey =
   | 'Dashboard'
+  | 'Offers'
   | 'Team'
   | 'Income'
   | 'Activations'
